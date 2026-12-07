@@ -11,22 +11,9 @@ import logging
 from typing import Dict, Any, List, Optional
 import httpx
 from pydantic import BaseModel, Field
+from  app.schemas.github_repo import GitHubRepoData
 
 logger = logging.getLogger(__name__)
-
-class GitHubRepoData(BaseModel):
-    url: str
-    owner: str
-    repo: str
-    title: str = ""
-    description: Optional[str] = ""
-    primary_language: Optional[str] = ""
-    languages: List[str] = Field(default_factory=list)
-    topics: List[str] = Field(default_factory=list)
-    stars: int = 0
-    readme_content: str = ""
-    status: str = "success"  # "success" or "error"
-    error_message: Optional[str] = None
 
 
 def parse_github_url(url: str) -> Optional[tuple[str, str]]:

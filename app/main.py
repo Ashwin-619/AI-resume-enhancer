@@ -8,6 +8,7 @@ import uuid
 import json
 import logging
 from typing import List, Optional
+
 from dotenv import load_dotenv
 
 load_dotenv()
